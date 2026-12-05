@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: landpredict-api
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn backend.server:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false
+      - key: MONGODB_DB
+        value: landpredict
+      - key: CORS_ORIGINS
+        sync: false
